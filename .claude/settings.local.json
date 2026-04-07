@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:support.microsoft.com)",
+      "WebFetch(domain:contactgenie.info)",
+      "Bash(wc -l \"C:/Users/James/vCardConverter/\"*.ps1)",
+      "Bash(powershell.exe -NoProfile -NonInteractive -File \"Test-VCardConversion.ps1\")",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \":*)",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Select-String -Path ''C:\\\\Users\\\\James\\\\vCardConverter\\\\VCardCore.ps1'' -Pattern ''PSDebug|Trace''\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Get-Content ''C:\\\\Users\\\\James\\\\AppData\\\\Local\\\\Temp\\\\test_output.txt'' | Select-Object -Last 50\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Select-String -Path ''C:\\\\Users\\\\James\\\\vCardConverter\\\\VCardCore.ps1'' -Pattern ''PSDebug|Trace|Verbose|Debug'' | Select-Object LineNumber, Line\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Select-String -Path ''C:\\\\Users\\\\James\\\\vCardConverter\\\\VCardCore.ps1'' -Pattern ''Write-Host|function.*Write''\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Get-Content ''C:\\\\Users\\\\James\\\\AppData\\\\Local\\\\Temp\\\\test_output.txt'' | Select-Object -First 50\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Select-String -Path ''C:\\\\Users\\\\James\\\\vCardConverter\\\\*.ps1'' -Pattern ''PSDebug|Trace [12]'' | Format-Table Path, LineNumber, Line -AutoSize\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -Command \"Select-String -Path ''C:\\\\Users\\\\James\\\\vCardConverter\\\\VCardCore.ps1'' -Pattern ''$outDir|$outFolder'' | Select-Object LineNumber, Line\")",
+      "Bash(echo \"Exit: $PIPESTATUS[0]\")",
+      "Bash(powershell.exe -NoProfile -NonInteractive -File \"C:\\\\Users\\\\James\\\\vCardConverter\\\\Test-VCardConversion.ps1\")",
+      "Bash(powershell.exe -NoProfile -Command \"& {try { $tokens = $null; $errors = $null; [System.Management.Automation.Language.Parser]::ParseFile\\(''C:\\\\Users\\\\James\\\\vCardConverter\\\\VCardConverter-WinForms.ps1'', [ref]$tokens, [ref]$errors\\) | Out-Null; if \\($errors.Count\\) { $errors | ForEach-Object { Write-Host $_ } } else { ''OK'' } } catch { $_ }}\")"
+    ]
+  }
+}

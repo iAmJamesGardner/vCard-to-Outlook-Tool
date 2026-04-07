@@ -1,0 +1,210 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Smith;John;;;
+FN:John Smith
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 100-0001
+item1.X-ABLABEL:_$!<Mobile>!$_
+item2.EMAIL;type=INTERNET;type=pref:john.smith@email.com
+NOTE:Basic contact — minimal fields only.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Johnson;Emily;Rose;;
+FN:Emily Rose Johnson
+NICKNAME:Em
+ORG:Acme Technologies;Product Management
+TITLE:Senior Product Manager
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 200-0001
+item1.X-ABLABEL:_$!<Mobile>!$_
+item2.TEL;type=WORK;type=VOICE:+1 (555) 200-0002
+item2.X-ABLABEL:_$!<Work>!$_
+item3.TEL;type=HOME;type=VOICE:+1 (555) 200-0003
+item3.X-ABLABEL:_$!<Home>!$_
+item4.EMAIL;type=INTERNET;type=pref:emily.johnson@acme.com
+item4.X-ABLABEL:_$!<Work>!$_
+item5.EMAIL;type=INTERNET:emily@personal.net
+item5.X-ABLABEL:_$!<Home>!$_
+item6.ADR;type=WORK:;;500 Tech Park Drive\nSuite 300;San Francisco;CA;94105;USA
+item6.X-ABLABEL:_$!<Work>!$_
+item7.ADR;type=HOME:;;742 Evergreen Terrace;Springfield;IL;62701;USA
+item7.X-ABLABEL:_$!<Home>!$_
+BDAY:1988-03-22
+ANNIVERSARY:2015-06-14
+X-SPOUSE:Michael Johnson
+URL:https://emilyjohnson.io
+NOTE:Met at ProductCon 2022. Key contact for enterprise deals.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Brown;Robert;Thomas;;
+FN:Robert Thomas Brown
+ORG:Cascade Corp;
+TITLE:Operations Director
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 300-0001
+item2.TEL;type=CELL;type=VOICE:+1 (555) 300-0002
+item3.TEL;type=WORK;type=VOICE:+1 (555) 300-0003
+item4.TEL;type=WORK;type=VOICE:+1 (555) 300-0004
+item5.TEL;type=HOME;type=VOICE:+1 (555) 300-0005
+item6.TEL;type=HOME;type=VOICE:+1 (555) 300-0006
+item7.TEL;type=HOME;type=VOICE:+1 (555) 300-0007
+item8.TEL;type=HOME;type=FAX:+1 (555) 300-0008
+item9.TEL;type=WORK;type=FAX:+1 (555) 300-0009
+item10.TEL;type=PAGER:+1 (555) 300-0010
+item11.EMAIL;type=INTERNET;type=pref:rbrown@cascade.com
+NOTE:PHONE OVERFLOW TEST — has 10 phones. 2nd mobile\, 3rd home phone\, and extra lines should overflow to notes.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Davis;Sarah;;;
+FN:Sarah Davis
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 400-0001
+item2.EMAIL;type=INTERNET;type=pref:sarah.davis@work.com
+item2.X-ABLABEL:_$!<Work>!$_
+item3.EMAIL;type=INTERNET:sdavis@gmail.com
+item3.X-ABLABEL:_$!<Home>!$_
+item4.EMAIL;type=INTERNET:sarah@freelance.net
+item4.X-ABLABEL:Other
+item5.EMAIL;type=INTERNET:s.davis@university.edu
+item6.EMAIL;type=INTERNET:sarah.davis.backup@proton.me
+NOTE:EMAIL OVERFLOW TEST — has 5 emails. Emails 4 and 5 should appear in notes.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Wilson;Michael;;;
+FN:Michael Wilson
+ORG:Global Holdings LLC;Real Estate
+TITLE:Senior Partner
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 500-0001
+item2.EMAIL;type=INTERNET;type=pref:mwilson@globalhq.com
+item3.ADR;type=WORK:;;1 Rockefeller Plaza\nFloor 42;New York;NY;10020;USA
+item3.X-ABLABEL:_$!<Work>!$_
+item4.ADR;type=HOME:;;88 Central Park West\nApt 12C;New York;NY;10023;USA
+item4.X-ABLABEL:_$!<Home>!$_
+item5.ADR;type=OTHER:;;200 Ocean Drive;Miami Beach;FL;33139;USA
+item5.X-ABLABEL:_$!<Other>!$_
+item6.ADR;type=WORK:;;14 Rue de Rivoli;Paris;;75001;France
+item6.X-ABLABEL:Paris Office
+NOTE:ADDRESS OVERFLOW TEST — 4 addresses. Paris office should overflow to notes.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Taylor;Jessica;;;
+FN:Jessica Taylor
+ORG:Studio Twelve;Creative
+TITLE:Lead Designer
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 600-0001
+item2.EMAIL;type=INTERNET;type=pref:jtaylor@studio12.co
+item3.X-SOCIALPROFILE;type=twitter:@jtaylor_design
+item3.X-ABLABEL:Twitter
+item4.X-SOCIALPROFILE;type=linkedin:linkedin.com/in/jessicataylor
+item4.X-ABLABEL:LinkedIn
+item5.X-SOCIALPROFILE;type=instagram:@jessica.creates
+item5.X-ABLABEL:Instagram
+item6.X-ABDATE;type=pref:--1225
+item6.X-ABLABEL:Christmas
+URL:https://jessicataylor.design
+URL:https://studio12.co
+NOTE:CUSTOM FIELDS TEST — social profiles\, custom date\, and 2nd URL should appear in notes.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Anderson;Chris;;;
+FN:Chris Anderson
+ORG:Contoso Ltd;
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 700-0001
+item2.EMAIL;type=INTERNET;type=pref:chris.anderson@contoso.com
+NOTE:This contact is read-only. To make changes tap the link above to edit in Outlook.\nSynced from Exchange. Regional Sales Manager.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Garc=C3=ADa;Jos=C3=A9;Miguel;;
+FN:Jos=C3=A9 Miguel Garc=C3=ADa
+CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:
+ORG:Tecnolog=C3=ADas del Norte;Ingenier=C3=ADa
+TITLE:Ingeniero Principal
+item1.TEL;type=CELL;type=VOICE;type=pref:+52 (55) 1234-5678
+item2.EMAIL;type=INTERNET;type=pref:jose.garcia@tecnorte.mx
+item3.ADR;type=HOME:;;Calle Insurgentes Sur 1234\nCol. Del Valle;Ciudad de M=C3=A9xico;CDMX;03100;M=C3=A9xico
+NOTE:INTERNATIONAL TEST (UTF-8 / QP encoded). Cliente VIP.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Lee;Patricia;Ann;;
+FN:Patricia Ann Lee
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 900-0001
+item2.EMAIL;type=INTERNET;type=pref:patricia.lee@example.com
+BDAY:1975-11-08
+ANNIVERSARY:2001-07-04
+X-SPOUSE:Thomas Lee
+NOTE:BIRTHDAY + ANNIVERSARY TEST. Both dates should map to the correct Outlook columns.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Johnson;Emily;Rose;;
+FN:Emily Rose Johnson
+NICKNAME:Em
+ORG:Acme Technologies;Product Management
+TITLE:Senior Product Manager
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 200-0001
+item4.EMAIL;type=INTERNET;type=pref:emily.johnson@acme.com
+NOTE:DUPLICATE TEST — same name/phone/email as contact #2. Should be merged in the deduplicated CSV. Different note to verify merge.\nDuplicate source: LinkedIn export.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Martinez;Carlos;;Dr.;MD
+FN:Dr. Carlos Martinez MD
+ORG:Westside Medical Group;Cardiology
+TITLE:Chief of Cardiology
+item1.TEL;type=WORK;type=VOICE;type=pref:+1 (555) 110-0001
+item1.X-ABLABEL:_$!<Work>!$_
+item2.TEL;type=WORK;type=VOICE:+1 (555) 110-0002
+item2.X-ABLABEL:_$!<Work>!$_
+item3.TEL;type=CELL;type=VOICE:+1 (555) 110-0003
+item4.TEL;type=WORK;type=FAX:+1 (555) 110-0004
+item5.TEL;type=pref:+1 (555) 110-9999
+item5.X-ABLABEL:_$!<Main>!$_
+item6.EMAIL;type=INTERNET;type=pref:c.martinez@westsidemedical.com
+item7.EMAIL;type=INTERNET:cmartinez@hospital.org
+item8.ADR;type=WORK:;;3800 Medical Center Blvd\nSuite 500;Los Angeles;CA;90048;USA
+item9.TEL;type=CAR:+1 (555) 110-0005
+item10.TEL;type=PAGER:+1 (555) 110-0006
+NOTE:BUSINESS/CORPORATE TEST — prefix Dr.\, suffix MD\, multiple work phones.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Thompson;Rachel;;;
+FN:Rachel Thompson
+ORG:Vertex Analytics;Data Science
+TITLE:Principal Data Scientist
+item1.TEL;type=CELL;type=VOICE;type=pref:+1 (555) 120-0001
+item2.EMAIL;type=INTERNET;type=pref:rthompson@vertex.ai
+item3.ADR;type=WORK:;;2000 Innovation Way;Austin;TX;78701;USA
+BDAY:1992-02-29
+NOTE:EDGE CASE TEST — Feb 29 birthday (leap year). Also tests ORG without department separator.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:;Nexus Ventures LLC;;;
+FN:Nexus Ventures LLC
+ORG:Nexus Ventures LLC;
+item1.TEL;type=WORK;type=VOICE;type=pref:+1 (555) 130-0001
+item1.X-ABLABEL:_$!<Main>!$_
+item2.TEL;type=WORK;type=FAX:+1 (555) 130-0002
+item3.EMAIL;type=INTERNET;type=pref:info@nexusventures.com
+item4.ADR;type=WORK:;;One Financial Center;Boston;MA;02111;USA
+URL:https://nexusventures.com
+NOTE:COMPANY-ONLY CONTACT — no personal name. First/Last name fields will be empty; company in ORG.
+END:VCARD
