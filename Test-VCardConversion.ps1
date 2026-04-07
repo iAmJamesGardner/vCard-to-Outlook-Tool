@@ -289,8 +289,9 @@ Test-Case 'TC-18  CSV files written with UTF-8 BOM' {
 # =============================================================================
 Test-Case 'TC-19  Environment stamp is non-empty' {
     $stamp = Get-EnvironmentStamp -ScriptPath $PSScriptRoot
-    Assert-True ($stamp.Length -gt 5) "Stamp too short: '$stamp'"
-    $stamp
+    Assert-True ($stamp.Display.Length -gt 5) "Stamp too short: '$($stamp.Display)'"
+    Assert-True ($stamp.Label -in @('PROD','UAT','QA','DEV','N/A')) "Bad label: $($stamp.Label)"
+    "$($stamp.Label) - $($stamp.Display)"
 }
 
 # =============================================================================

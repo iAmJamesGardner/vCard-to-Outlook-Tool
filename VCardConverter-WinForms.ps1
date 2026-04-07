@@ -111,57 +111,65 @@ $form.Font            = $fontUI
 $form.StartPosition   = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::Sizable
 
-# ── Title bar area ────────────────────────────────────────────────────────────
-$pnlHeader         = [System.Windows.Forms.Panel]::new()
-$pnlHeader.Dock    = [System.Windows.Forms.DockStyle]::Top
-$pnlHeader.Height  = 56
-$pnlHeader.BackColor = $clrAccent
-$pnlHeader.Padding = [System.Windows.Forms.Padding]::new(12,0,0,0)
-$form.Controls.Add($pnlHeader)
-
-$lblTitle          = [System.Windows.Forms.Label]::new()
-$lblTitle.Text     = "vCard Converter"
-$lblTitle.Font     = $fontH1
-$lblTitle.ForeColor= [System.Drawing.Color]::White
-$lblTitle.AutoSize = $true
-$lblTitle.Location = [System.Drawing.Point]::new(12, 10)
-$pnlHeader.Controls.Add($lblTitle)
-
-$lblVersion        = [System.Windows.Forms.Label]::new()
-$lblVersion.Text   = "WinForms Edition"
-$lblVersion.Font   = $fontUI
-$lblVersion.ForeColor = [System.Drawing.Color]::FromArgb(200,235,255)
-$lblVersion.AutoSize = $true
-$lblVersion.Location = [System.Drawing.Point]::new(12, 33)
-$pnlHeader.Controls.Add($lblVersion)
-
 # ── Status strip (bottom) ────────────────────────────────────────────────────
 $status            = [System.Windows.Forms.StatusStrip]::new()
 $status.BackColor  = [System.Drawing.Color]::FromArgb(230,230,230)
 $form.Controls.Add($status)
 
+$ssEnvBadge             = [System.Windows.Forms.ToolStripStatusLabel]::new()
+$ssEnvBadge.Text        = " $($envStamp.Label) "
+$ssEnvBadge.ForeColor   = [System.Drawing.Color]::White
+$ssEnvBadge.BackColor   = [System.Drawing.ColorTranslator]::FromHtml($envStamp.ColorHex)
+$ssEnvBadge.Font        = [System.Drawing.Font]::new('Segoe UI', 7.5, [System.Drawing.FontStyle]::Bold)
+$ssEnvBadge.BorderStyle = [System.Windows.Forms.Border3DStyle]::Adjust
+$null = $status.Items.Add($ssEnvBadge)
+
 $ssEnv             = [System.Windows.Forms.ToolStripStatusLabel]::new()
-$ssEnv.Text        = $envStamp
+$ssEnv.Text        = " $($envStamp.Path)"
 $ssEnv.ForeColor   = $clrMuted
 $ssEnv.Font        = [System.Drawing.Font]::new('Segoe UI', 7.5)
 $ssEnv.Spring      = $true
 $ssEnv.TextAlign   = [System.Drawing.ContentAlignment]::MiddleLeft
 $null = $status.Items.Add($ssEnv)
 
-# ── Main container: TableLayoutPanel ──────────────────────────────────────────
+# ── Main container: TableLayoutPanel (header is row 0) ────────────────────────
 $root             = [System.Windows.Forms.TableLayoutPanel]::new()
 $root.Dock        = [System.Windows.Forms.DockStyle]::Fill
 $root.ColumnCount = 1
-$root.RowCount    = 5
-$root.Padding     = [System.Windows.Forms.Padding]::new(16, 12, 16, 8)
+$root.RowCount    = 6
+$root.Padding     = [System.Windows.Forms.Padding]::new(0, 0, 0, 0)
 $root.BackColor   = $clrBg
 $null = $root.ColumnStyles.Add(([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100)))
+$null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 56)))  # Header
 $null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 110))) # Input
 $null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 90)))  # Options
-$null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 96)))  # Action (button + progress)
+$null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 96)))  # Action
 $null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))) # Log (grows)
 $null = $root.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 130))) # Results
 $form.Controls.Add($root)
+
+# ── Title bar (row 0 of root) ─────────────────────────────────────────────────
+$pnlHeader           = [System.Windows.Forms.Panel]::new()
+$pnlHeader.Dock      = [System.Windows.Forms.DockStyle]::Fill
+$pnlHeader.Margin    = [System.Windows.Forms.Padding]::new(0,0,0,12)
+$pnlHeader.BackColor = $clrAccent
+$root.Controls.Add($pnlHeader, 0, 0)
+
+$lblTitle          = [System.Windows.Forms.Label]::new()
+$lblTitle.Text     = "vCard Converter"
+$lblTitle.Font     = $fontH1
+$lblTitle.ForeColor= [System.Drawing.Color]::White
+$lblTitle.AutoSize = $true
+$lblTitle.Location = [System.Drawing.Point]::new(16, 6)
+$pnlHeader.Controls.Add($lblTitle)
+
+$lblVersion          = [System.Windows.Forms.Label]::new()
+$lblVersion.Text     = "WinForms Edition"
+$lblVersion.Font     = $fontUI
+$lblVersion.ForeColor= [System.Drawing.Color]::FromArgb(200,235,255)
+$lblVersion.AutoSize = $true
+$lblVersion.Location = [System.Drawing.Point]::new(16, 30)
+$pnlHeader.Controls.Add($lblVersion)
 
 # ── Helper: add a GroupBox card to a row of $root ─────────────────────────────
 function Add-Card {
@@ -172,14 +180,14 @@ function Add-Card {
     $gb.ForeColor = $clrAccent
     $gb.BackColor = $clrCard
     $gb.Dock      = [System.Windows.Forms.DockStyle]::Fill
-    $gb.Margin    = [System.Windows.Forms.Padding]::new(0,0,0,10)
+    $gb.Margin    = [System.Windows.Forms.Padding]::new(16,0,16,10)
     $gb.Padding   = [System.Windows.Forms.Padding]::new(8, 4, 8, 8)
     $root.Controls.Add($gb, 0, $Row)
     return $gb
 }
 
 # ── Card 1: Input ─────────────────────────────────────────────────────────────
-$gbInput = Add-Card -Title " Input Files" -Row 0
+$gbInput = Add-Card -Title " Input Files" -Row 1
 $tlpInput              = [System.Windows.Forms.TableLayoutPanel]::new()
 $tlpInput.Dock         = [System.Windows.Forms.DockStyle]::Fill
 $tlpInput.ColumnCount  = 3
@@ -200,7 +208,7 @@ $txtOutDir = $r2.Text
 $txtOutDir.Text = [Environment]::GetFolderPath('Desktop')
 
 # ── Card 2: Options ───────────────────────────────────────────────────────────
-$gbOptions = Add-Card -Title " Options" -Row 1
+$gbOptions = Add-Card -Title " Options" -Row 2
 $pnlOpts               = [System.Windows.Forms.FlowLayoutPanel]::new()
 $pnlOpts.Dock          = [System.Windows.Forms.DockStyle]::Fill
 $pnlOpts.FlowDirection = [System.Windows.Forms.FlowDirection]::TopDown
@@ -228,12 +236,12 @@ $pnlAction.Dock        = [System.Windows.Forms.DockStyle]::Fill
 $pnlAction.ColumnCount = 1
 $pnlAction.RowCount    = 3
 $pnlAction.BackColor   = $clrBg
-$pnlAction.Margin      = [System.Windows.Forms.Padding]::new(0,0,0,10)
+$pnlAction.Margin      = [System.Windows.Forms.Padding]::new(16,0,16,10)
 $null = $pnlAction.ColumnStyles.Add(([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100)))
 $null = $pnlAction.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 42)))
 $null = $pnlAction.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 22)))
 $null = $pnlAction.RowStyles.Add(([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Absolute, 22)))
-$root.Controls.Add($pnlAction, 0, 2)
+$root.Controls.Add($pnlAction, 0, 3)
 
 $btnConvert          = New-FlatButton -Text "  Convert  " -Width 140 -Height 36
 $btnConvert.Font     = [System.Drawing.Font]::new('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
@@ -256,7 +264,7 @@ $lblProgress.AutoSize = $false
 $pnlAction.Controls.Add($lblProgress, 0, 2)
 
 # ── Card 3: Log ───────────────────────────────────────────────────────────────
-$gbLog = Add-Card -Title " Log" -Row 3
+$gbLog = Add-Card -Title " Log" -Row 4
 $rtbLog             = [System.Windows.Forms.RichTextBox]::new()
 $rtbLog.Dock        = [System.Windows.Forms.DockStyle]::Fill
 $rtbLog.Font        = $fontMono
@@ -267,7 +275,7 @@ $rtbLog.ScrollBars  = [System.Windows.Forms.RichTextBoxScrollBars]::Vertical
 $gbLog.Controls.Add($rtbLog)
 
 # ── Card 4: Results ───────────────────────────────────────────────────────────
-$gbResults = Add-Card -Title " Results" -Row 4
+$gbResults = Add-Card -Title " Results" -Row 5
 $gbResults.Margin = [System.Windows.Forms.Padding]::new(0,0,0,0)
 $tlpResults              = [System.Windows.Forms.TableLayoutPanel]::new()
 $tlpResults.Dock         = [System.Windows.Forms.DockStyle]::Fill

@@ -160,8 +160,15 @@ $envStamp = Get-EnvironmentStamp -ScriptPath $PSScriptRoot
     <!-- ── Status bar ──────────────────────────────────────────────────────── -->
     <Border DockPanel.Dock="Bottom" Background="#E8E8E8"
             BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="12,4">
-      <TextBlock x:Name="lblEnvStamp" FontSize="10"
-                 Foreground="#777777" TextWrapping="NoWrap"/>
+      <StackPanel Orientation="Horizontal">
+        <Border x:Name="brdEnvBadge" Background="#808080" Padding="6,1" CornerRadius="2">
+          <TextBlock x:Name="lblEnvBadge" Text="N/A" FontSize="10" FontWeight="Bold"
+                     Foreground="White"/>
+        </Border>
+        <TextBlock x:Name="lblEnvStamp" FontSize="10" Margin="8,0,0,0"
+                   VerticalAlignment="Center"
+                   Foreground="#777777" TextWrapping="NoWrap"/>
+      </StackPanel>
     </Border>
 
     <!-- ── Main content ────────────────────────────────────────────────────── -->
@@ -294,9 +301,14 @@ $logScroll       = gx 'logScroll'
 $lblResults      = gx 'lblResults'
 $btnOpenFolder   = gx 'btnOpenFolder'
 $lblEnvStamp     = gx 'lblEnvStamp'
+$lblEnvBadge     = gx 'lblEnvBadge'
+$brdEnvBadge     = gx 'brdEnvBadge'
 
 # Set environment stamp
-$lblEnvStamp.Text = $envStamp
+$lblEnvStamp.Text     = $envStamp.Path
+$lblEnvBadge.Text     = $envStamp.Label
+$brdEnvBadge.Background = [System.Windows.Media.SolidColorBrush]::new(
+    [System.Windows.Media.ColorConverter]::ConvertFromString($envStamp.ColorHex))
 
 # Pre-fill output dir
 $txtOutDirCtrl.Text = [Environment]::GetFolderPath('Desktop')

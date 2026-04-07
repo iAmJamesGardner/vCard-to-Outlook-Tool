@@ -255,6 +255,17 @@ $htmlPage = @'
   .error   { color: var(--error); }
 
   /* ── Footer ── */
+  .env-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    background: #808080;
+    border-radius: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
   .footer {
     background: #E8E8E8;
     border-top: 1px solid #CCCCCC;
@@ -342,7 +353,10 @@ $htmlPage = @'
 
 </div>
 
-<div class="footer" id="envStamp">ENV: loading...</div>
+<div class="footer">
+  <span id="envBadge" class="env-badge">N/A</span>
+  <span id="envStamp">loading...</span>
+</div>
 
 <script>
 // ── Utility ──────────────────────────────────────────────────────────────────
@@ -471,9 +485,14 @@ $wb.Add_DocumentCompleted({
     # Kick JS to read env stamp from bridge (JS polls VCFPath/OutputDir anyway)
     # Set env directly via document eval
     try {
+        $envLabelEsc = $envStamp.Label  -replace "'","\'"
+        $envPathEsc  = $envStamp.Path   -replace '\\','\\\\' -replace "'","\'"
+        $envColorEsc = $envStamp.ColorHex
         $null = $wb.Document.InvokeScript('eval', @(
-            "document.getElementById('envStamp').textContent = " +
-            "'$($envStamp -replace "'","\'")'; " +
+            "document.getElementById('envStamp').textContent = '$envPathEsc'; " +
+            "var b = document.getElementById('envBadge'); " +
+            "b.textContent = '$envLabelEsc'; " +
+            "b.style.background = '$envColorEsc'; " +
             "document.getElementById('outDir').value = '" +
             "$([Environment]::GetFolderPath('Desktop') -replace '\\','\\\\')';"
         ))

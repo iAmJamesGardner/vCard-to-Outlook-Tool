@@ -65,21 +65,32 @@ function Get-EnvironmentStamp {
     if ([string]::IsNullOrWhiteSpace($ScriptPath)) {
         $ScriptPath = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
     }
-    $label = switch -Regex ($ScriptPath.ToUpper()) {
-        '^\\\\' {
-            $parts = $ScriptPath.TrimStart('\') -split '\\'
-            "NETWORK \\$($parts[0])\$($parts[1])"; break
-        }
-        'C:\\USERS\\[^\\]+\\DESKTOP(\\|$)'   { 'DESKTOP';       break }
-        'C:\\USERS\\[^\\]+\\DOCUMENTS(\\|$)' { 'DOCUMENTS';     break }
-        '^C:\\PROGRAM FILES'                  { 'PROGRAM FILES'; break }
-        '^C:\\WINDOWS'                        { 'SYSTEM';        break }
-        default {
-            $d = Split-Path -Qualifier $ScriptPath -EA SilentlyContinue
-            if ($d) { "$($d.TrimEnd(':')) DRIVE" } else { 'LOCAL' }
+
+    # Walk up the path looking for a parent segment named prod / qa / dev / uat.
+    # Industry-standard environment colors:
+    #   PROD = red    UAT = orange    QA = amber/yellow    DEV = green    N/A = gray
+    $parts  = $ScriptPath -split '[\\/]' | Where-Object { $_ -ne '' }
+    $label  = 'N/A'
+    $color  = '#808080'  # gray
+    foreach ($seg in $parts) {
+        switch ($seg.ToUpper()) {
+            'PROD'       { $label = 'PROD'; $color = '#D13438'; break }
+            'PRODUCTION' { $label = 'PROD'; $color = '#D13438'; break }
+            'UAT'        { $label = 'UAT';  $color = '#FF8C00'; break }
+            'QA'         { $label = 'QA';   $color = '#F2C811'; break }
+            'STAGING'    { $label = 'QA';   $color = '#F2C811'; break }
+            'STAGE'      { $label = 'QA';   $color = '#F2C811'; break }
+            'DEV'        { $label = 'DEV';  $color = '#107C10'; break }
+            'DEVELOPMENT'{ $label = 'DEV';  $color = '#107C10'; break }
         }
     }
-    return "ENV: $label  |  $ScriptPath"
+
+    return [PSCustomObject]@{
+        Label    = $label
+        ColorHex = $color
+        Path     = $ScriptPath
+        Display  = "ENV: $label  |  $ScriptPath"
+    }
 }
 
 #endregion
@@ -870,7 +881,11 @@ function Convert-VCFFile {
     Progress "Reading VCF file..." 5
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
 
-    $rawContent = [System.IO.File]::ReadAllText($VCFPath, [System.Text.Encoding]::UTF8)
+    # Read with BOM auto-detection so UTF-8 / UTF-16 LE / UTF-16 BE iPhone exports
+    # all decode correctly. Passing an explicit encoding disables BOM detection,
+    # which causes UTF-16 files to decode as garbage and yield 0 matched vCards.
+    $sr = [System.IO.StreamReader]::new($VCFPath, [System.Text.Encoding]::UTF8, $true)
+    try { $rawContent = $sr.ReadToEnd() } finally { $sr.Dispose() }
     $unfolded   = Invoke-UnfoldVCard -Content $rawContent
 
     $blocks = $script:RE_Blocks.Matches($unfolded)
