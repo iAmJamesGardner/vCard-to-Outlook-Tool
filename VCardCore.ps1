@@ -740,30 +740,38 @@ function ConvertFrom-VCFBlocksParallel {
     }
 
     # Dispatch all batches
-    $jobs = $batches.ForEach({
+    # NOTE: must use foreach (not List<T>.ForEach) - $_ scope bug in PS 5.1
+    $jobs = [System.Collections.Generic.List[object]]::new($batches.Count)
+    foreach ($batch in $batches) {
         $ps = [System.Management.Automation.PowerShell]::Create()
         $ps.RunspacePool = $pool
         $null = $ps.AddScript($workerScript).AddParameters(@{
             p_core       = $corePath
-            p_batch      = $_.Items
-            p_startIdx   = $_.StartIdx
+            p_batch      = $batch.Items
+            p_startIdx   = $batch.StartIdx
             p_iPhoneOnly = $IPhoneOnly
         })
-        [PSCustomObject]@{ PS = $ps; Handle = $ps.BeginInvoke(); StartIdx = $_.StartIdx }
-    })
+        $jobs.Add([PSCustomObject]@{
+            PS       = $ps
+            Handle   = $ps.BeginInvoke()
+            StartIdx = $batch.StartIdx
+        })
+    }
 
     # Collect results in start-index order
     $resultMap = [System.Collections.Generic.SortedDictionary[int,object]]::new()
-    $jobs.ForEach({
-        $r = $_.PS.EndInvoke($_.Handle)
+    foreach ($job in $jobs) {
+        $r = $job.PS.EndInvoke($job.Handle)
         if ($r -and $r[0]) { $resultMap[$r[0].StartIdx] = $r[0].Contacts }
-        $_.PS.Dispose()
-    })
+        $job.PS.Dispose()
+    }
 
     $pool.Close(); $pool.Dispose()
 
     $merged = [System.Collections.Generic.List[object]]::new($Blocks.Count)
-    foreach ($key in $resultMap.Keys) { $resultMap[$key].ForEach({ $merged.Add($_) }) }
+    foreach ($key in $resultMap.Keys) {
+        foreach ($c in $resultMap[$key]) { $merged.Add($c) }
+    }
     return $merged.ToArray()
 }
 
@@ -896,7 +904,8 @@ function Convert-VCFFile {
     # Wrap in @() to prevent PowerShell from unwrapping single-element results
     $allContacts = @(if ($total -gt $script:ParallelThreshold) {
         Progress "Using parallel parsing ($([Environment]::ProcessorCount) threads)..." 12
-        $rawBlocks = @($blocks.ForEach({ $_.Groups[1].Value }))
+        $rawBlocks = [string[]]::new($total)
+        for ($bi = 0; $bi -lt $total; $bi++) { $rawBlocks[$bi] = $blocks[$bi].Groups[1].Value }
         ConvertFrom-VCFBlocksParallel -Blocks $rawBlocks -IPhoneOnly $IPhoneOnly
     } else {
         $list = [System.Collections.Generic.List[object]]::new($total)
